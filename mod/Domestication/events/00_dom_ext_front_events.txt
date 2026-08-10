@@ -1,0 +1,251 @@
+namespace = extreme_frontiers
+
+# SURVIVAL_POD_CAT
+ship_event = {
+	id = extreme_frontiers.350
+	title = extreme_frontiers.350.title
+	desc = extreme_frontiers.350.desc
+
+	picture = GFX_evt_landing_ship
+
+	show_sound = event_default
+	location = from
+	is_triggered_only = yes
+
+	option = {
+		name = extreme_frontiers.350.a
+		allow = {
+			controller = { is_homicidal = no }
+		}
+		controller = {
+			if = {
+				limit = {
+					is_domesticator_or_protectorate = yes
+				}
+				country_event = { id = dom_extreme_frontiers.352 }
+			}
+			else = {
+				country_event = { id = extreme_frontiers.352 }
+			}
+		}
+	}
+	option = {
+		name = extreme_frontiers.350.b
+		allow = {
+			controller = {
+				is_homicidal = no
+				resource_stockpile_compare = {
+					resource = alloys
+					value >= 15
+				}
+				resource_stockpile_compare = {
+					resource = food
+					value >= 15
+				}
+			}
+		}
+		controller = {
+			add_resource = {
+				alloys = -15
+				food = -15
+			}
+			add_monthly_resource_mult = {
+				resource = unity
+				value = @tier2unityreward
+				min = @tier2unitymin
+				max = @tier2unitymax
+			}
+		}
+	}
+	option = {
+		name = extreme_frontiers.350.c
+		allow = {
+			controller = { is_homicidal = no }
+		}
+		controller = {
+			add_monthly_resource_mult = {
+				resource = society_research
+				value = @tier1researchreward
+				min = @tier1researchmin
+				max = @tier1researchmax
+			}
+		}
+	}
+	option = {
+		name = extreme_frontiers.350.d
+		trigger = {
+			controller = { is_homicidal = yes }
+		}
+		controller = {
+			add_monthly_resource_mult = {
+				resource = unity
+				value = @tier2unityreward
+				min = @tier2unitymin
+				max = @tier2unitymax
+			}
+		}
+	}
+}
+
+# Scru's conversation
+country_event = {
+	id = extreme_frontiers.352
+	title = extreme_frontiers.352.title
+	desc = extreme_frontiers.352.desc
+	show_sound = event_conversation
+	is_triggered_only = yes
+
+	picture = GFX_leader_recruitment_bg_renowned
+	event_window_type = leader_recruit
+
+	trigger = {
+		has_shroud_dlc = yes
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MAM }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MAM
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MAM }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MAM
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = REP }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = REP
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = AVI }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = AVI
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = ART }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = ART
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MOL }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MOL
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+          OR = {
+            owner_main_species = { is_species_class = TOX }
+            NOT = { host_has_dlc = "Toxoids Species Pack" }
+          }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = TOX
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = FUN }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = FUN
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+          OR = {
+            owner_main_species = { is_species_class = PLANT }
+            NOT = { host_has_dlc = "Plantoids Species Pack" }
+          }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = PLANT
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = AVI }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = AVI
+				}
+			}
+		}
+	}
+
+	picture_event_data = {
+		portrait = event_target:survivalist_scru
+		room = scrappy_room
+	}
+
+	option = {
+		name = extreme_frontiers.352.a # what stranded you here ?
+		response_text = extreme_frontiers.352.a.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.b # how did you survive ?
+		response_text = extreme_frontiers.352.b.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.c # wanna join your kind ?
+		response_text = extreme_frontiers.352.c.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.d # what can you do for us ?
+		response_text = extreme_frontiers.352.d.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.e # enlist
+		tag = hire_leader
+		custom_tooltip = extreme_frontiers.352.e.custom_tooltip # Scru joins
+		hidden_effect = {
+			hire_event_leader_effect = {
+				LEADER = survivalist_scru
+			}
+		}
+	}
+	option = {
+		name = DISMISS
+		tag = dismiss_leader
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = @tier1researchreward
+			min = @tier1researchmin
+			max = @tier1researchmax
+		}
+	}
+}

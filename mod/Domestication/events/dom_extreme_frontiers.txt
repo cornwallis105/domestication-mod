@@ -1,0 +1,257 @@
+namespace = dom_extreme_frontiers
+
+# Scru's conversation
+country_event = {
+	id = dom_extreme_frontiers.352
+	title = extreme_frontiers.352.title
+	desc = extreme_frontiers.352.desc
+	show_sound = event_conversation
+	is_triggered_only = yes
+
+	picture = GFX_leader_recruitment_bg_renowned
+	event_window_type = leader_recruit
+
+	trigger = {
+		has_shroud_dlc = yes
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MAM }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MAM
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MAM }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MAM
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = REP }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = REP
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = AVI }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = AVI
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = ART }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = ART
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = MOL }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = MOL
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+          OR = {
+            owner_main_species = { is_species_class = TOX }
+            NOT = { host_has_dlc = "Toxoids Species Pack" }
+          }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = TOX
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = FUN }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = FUN
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+          OR = {
+            owner_main_species = { is_species_class = PLANT }
+            NOT = { host_has_dlc = "Plantoids Species Pack" }
+          }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = PLANT
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					owner_main_species = { is_species_class = AVI }
+				}
+				create_survivalist_scru_leader = {
+					SPECIES = AVI
+				}
+			}
+		}
+	}
+
+	picture_event_data = {
+		portrait = event_target:survivalist_scru
+		room = scrappy_room
+	}
+
+	option = {
+		name = extreme_frontiers.352.a # what stranded you here ?
+		response_text = extreme_frontiers.352.a.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.b # how did you survive ?
+		response_text = extreme_frontiers.352.b.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = extreme_frontiers.352.c # wanna join your kind ?
+		response_text = extreme_frontiers.352.c.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = dom_extreme_frontiers.352.d # would you like to come with us ?
+		response_text = dom_extreme_frontiers.352.d.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = DOMESTICATE # Got florted!
+		tag = hire_leader
+		custom_tooltip = dom_extreme_frontiers.352.e.custom_tooltip # Scru joins
+		hidden_effect = {
+      event_target:floret_country = {
+        create_leader = {
+          name = NAME_survivalist_scru
+          species = event_target:scru_species
+          gender = female
+          class = scientist
+          set_age = 40
+          skill = 1
+        }
+        last_created_leader = {
+          save_event_target_as = new_floret
+          add_trait = { trait = leader_trait_floret_immortal }
+          add_trait = { trait = leader_trait_scru_floret }
+        }
+      }
+
+      if = {
+				limit = {
+					any_owned_leader = {
+						leader_class = scientist
+						can_obtain_new_floret = yes
+					}
+				}
+				random_owned_leader = {
+					limit = {
+						leader_class = scientist
+						can_obtain_new_floret = yes
+					}
+					save_event_target_as = new_owner
+				}
+			}
+			else = {
+				create_leader = {
+					species = this
+					name = random
+					class = scientist
+					set_age = 30
+					skill = 4
+					randomize_traits = yes
+					background_ethic = ethic_xenophile
+					effect = {
+						save_event_target_as = new_owner
+					}
+				}
+			}
+
+			country_event = { id = dom_extreme_frontiers.353 }
+		}
+	}
+	option = {
+		name = DISMISS
+		tag = dismiss_leader
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = @tier1researchreward
+			min = @tier1researchmin
+			max = @tier1researchmax
+		}
+	}
+}
+
+country_event = {
+
+	id = dom_extreme_frontiers.353
+	title = dom_extreme_frontiers.353.name
+
+	desc = dom_extreme_frontiers.353.desc
+
+	picture = GFX_evt_salute
+	show_sound = event_default
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	event_window_type = leader_story
+	event_picture_background = "GFX_leader_recruitment_bg_renowned"
+
+	picture_event_data = {
+		portrait = event_target:new_floret
+	}
+
+	hide_window = no
+	is_triggered_only = yes
+
+	trigger = {
+		is_domesticator_or_protectorate = yes
+		# scientist has < 2 florets
+	}
+
+	immediate = {
+		event_target:new_owner = {
+			## Up to 2 florets - for the moment
+			floret_count_increment = yes
+
+			add_trait = { trait = leader_trait_scru_floret }
+
+			owner = {
+				floret_rename_single = yes
+			}
+		}
+	}
+
+	option = {
+		name = dom_extreme_frontiers.353.a
+		trigger = {
+			always = yes
+		}
+	}
+
+}

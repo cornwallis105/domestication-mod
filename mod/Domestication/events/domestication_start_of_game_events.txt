@@ -2,7 +2,7 @@
 #
 # Domestication Events
 #
-# Written by Colleen Arkadija
+# Written by Arkadija
 #
 ############################
 

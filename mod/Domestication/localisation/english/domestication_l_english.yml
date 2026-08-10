@@ -180,6 +180,8 @@
  leader_trait_oracle_floret_desc:0 "This floret is an ancient surviellance AI discovered by our archaeologists. It has found new purpose in watching over sophonts and making sure that all of their needs are being met."
  leader_trait_caretaker_floret:0 "Floret - Caretaker"
  leader_trait_caretaker_floret_desc:0 "This floret is a long-stranded caretaker AI discovered by our explorers. It works with its owner to develop infrastructure that can withstand any cosmic disaster."
+ leader_trait_scru_floret:0 "Floret - Survivalist Scientist"
+ leader_trait_scru_floret_desc:0 "This floret survived on her own for years after her crewmates abandoned her. Now, she's using those skills to help her owner explore world far from civilization."
 
  # Floret leader type - not currently used
  floretleader:0 "Floret"

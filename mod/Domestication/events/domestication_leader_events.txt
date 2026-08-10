@@ -2,7 +2,7 @@
 #
 # Domestication Leader Events
 #
-# Written by Colleen Arkadija
+# Written by Arkadija
 #
 ############################
 
@@ -19,8 +19,9 @@ country_event = {
 		any_owned_pop_group = {
 			is_pop_category = floret_strata
 		}
-		# Do not add floret if leader already has 2
 		from = {
+			# not freshly rebloomed leaders
+			leader_age >= 1
 			# not new leaders
 			has_base_skill > 1
 			# not pool leaders
@@ -1162,7 +1163,7 @@ leader_event = {
 				host_has_dlc = "Plantoids Species Pack"
 			}
 			random_list = {
-				2 = {}
+				4 = {}
 				1 = {
 					affini_portrait_swap = yes
 				}
@@ -1742,14 +1743,14 @@ country_event = {
 					event_target:old_bloom = {
 						switch = {
 							trigger = has_base_skill
-							10 > { event_target:new_bloom = { set_skill = 9 } }
-							9 > { event_target:new_bloom = { set_skill = 8 } }
-							8 > { event_target:new_bloom = { set_skill = 7 } }
-							7 > { event_target:new_bloom = { set_skill = 6 } }
-							6 > { event_target:new_bloom = { set_skill = 5 } }
-							5 > { event_target:new_bloom = { set_skill = 4 } }
-							4 > { event_target:new_bloom = { set_skill = 3 } }
-							3 > { event_target:new_bloom = { set_skill = 2 } }
+							10 > { event_target:new_bloom = { add_skill_without_trait_selection = 8 } }
+							9 > { event_target:new_bloom = { add_skill_without_trait_selection = 7 } }
+							8 > { event_target:new_bloom = { add_skill_without_trait_selection = 6 } }
+							7 > { event_target:new_bloom = { add_skill_without_trait_selection = 5 } }
+							6 > { event_target:new_bloom = { add_skill_without_trait_selection = 4 } }
+							5 > { event_target:new_bloom = { add_skill_without_trait_selection = 3 } }
+							4 > { event_target:new_bloom = { add_skill_without_trait_selection = 2 } }
+							3 > { event_target:new_bloom = { add_skill_without_trait_selection = 1 } }
 							default = { event_target:new_bloom = { set_skill = 1 } }
 						}
 					}

@@ -139,6 +139,28 @@ situation_event = {
 	is_triggered_only = yes
 
   immediate = {
+    # Sets good/bad decision counters.  These should be set during situation
+    # startup, but including a backup for backwards compatibility
+    if = {
+      limit = {
+        NOT = { is_variable_set = bad_decisions }
+      }
+      set_variable {
+        which = bad_decisions
+        value = 0
+      }
+    }
+    if = {
+      limit = {
+        NOT = { is_variable_set = good_decisions }
+      }
+      set_variable {
+        which = good_decisions
+        value = 0
+      }
+    }
+
+    # Randomize which stage event fires
     random_list = {
       5 = {
         modifier = {
@@ -186,16 +208,7 @@ situation_event = {
         modifier = {
           factor = 0
           target = {
-            OR = {
-              NOT = {
-                any_owned_pop_group = {
-                  pop_has_ethic = ethic_xenophile
-                }
-              }
-              any_owned_pop_group = {
-                pop_has_ethic = ethic_xenophobe
-              }
-            }
+            is_xenophobe = yes
           }
         }
         situation_event = { id = dom_pre_ftl.14 }
@@ -208,9 +221,7 @@ situation_event = {
         modifier = {
           factor = 1.5
           target = {
-            any_owned_pop_group = {
-              pop_has_ethic = ethic_militarist
-            }
+            is_militarist = yes
           }
         }
         situation_event = { id = dom_pre_ftl.15 }
@@ -232,9 +243,7 @@ situation_event = {
         modifier = {
           factor = 1.5
           target = {
-            any_owned_pop_group = {
-              pop_has_ethic = ethic_spiritualist
-            }
+            is_spiritualist = yes
           }
         }
         situation_event = { id = dom_pre_ftl.23 }
@@ -250,10 +259,7 @@ situation_event = {
         modifier = {
           factor = 0.75
           target.owner = {
-            OR = {
-              has_ethic = ethic_xenophobe
-              has_ethic = ethic_fanatic_xenophobe
-            }
+            is_xenophobe = yes
           }
         }
         situation_event = { id = dom_pre_ftl.39 }
@@ -262,10 +268,7 @@ situation_event = {
         modifier = {
           factor = 0.75
           target.owner = {
-            OR = {
-              has_ethic = ethic_xenophile
-              has_ethic = ethic_fanatic_xenophile
-            }
+            is_xenophile = yes
           }
         }
         situation_event = { id = dom_pre_ftl.40 }
@@ -286,37 +289,29 @@ situation_event = {
         situation_event = { id = dom_pre_ftl.43 }
       }
       0 = {
-        # Should only fire when the project is nearly done, but there are still too many xenophobes
+        # Should only fire when the project is nearly done, but more bad
+        # decisions have been made than good
         modifier = {
           add = 5
           situation_progress > 90
-            target.owner = {
-              OR = {
-                has_ethic = ethic_xenophobe
-                has_ethic = ethic_fanatic_xenophobe
-              }
-            }
+          target.owner = {
+            is_xenophobe
+          }
         }
         modifier = {
           add = 75
           situation_progress > 90
           situation_progress < 130
-          target = {
-            count_owned_pop_amount = {
-              limit = {
-                OR = {
-                  pop_has_ethic = ethic_xenophobe
-                  pop_has_ethic = ethic_fanatic_xenophobe
-                }
-              }
-              count > 600
-            }
+          check_variable_arithmetic = {
+            which = value:bad_decisions
+            value > value:good_decisions
           }
         }
+        # Will set a flag that sparks rebellion on next phase event
         situation_event = { id = dom_pre_ftl.41 }
       }
       0 = {
-        # Should only fire when the project is nearly done, but there are still too many xenophobes
+        # Should only fire when dom_pre_ftl.41 already fired
         modifier = {
           add = 1000
           has_situation_flag = dom_pre_ftl_inevitable_rebellion
@@ -364,11 +359,10 @@ situation_event = {
     }
     add_situation_progress = 5
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      set_situation_flag = preftl_dom_housing_upkeep
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
 
@@ -376,7 +370,12 @@ situation_event = {
 	}
   option = {
 		name = dom_pre_ftl.4.b
-    #custom_tooltip = dom_pre_ftl.4.b.tooltip
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
 	}
 }
 
@@ -413,6 +412,7 @@ situation_event = {
       }
     }
     hidden_effect = {
+      add_situation_flag = preftl_dom_5_distribute_luxuries
       if = {
         limit = {
           target.owner_species = {
@@ -466,6 +466,7 @@ situation_event = {
       }
     }
     hidden_effect = {
+      add_situation_flag = preftl_dom_5_cultural_figures
       if = {
         limit = {
           target.owner_species = {
@@ -484,6 +485,7 @@ situation_event = {
               has_trait = trait_talented
               has_trait = trait_charismatic
               has_trait = trait_conformists
+              has_trait = trait_chromalogs
             }
           }
         }
@@ -515,6 +517,7 @@ situation_event = {
     }
 
     hidden_effect = {
+      set_situation_flag = preftl_dom_5_conservative_approach
       if = {
         limit = {
           target.owner_species = {
@@ -556,7 +559,7 @@ situation_event = {
 
     hidden_effect = {
       situation_event = {
-        id = dom_pre_ftl.15
+        id = dom_pre_ftl.11
         days = 10
       }
     }
@@ -574,25 +577,22 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.6.a
-    while = {
-      count = 3
-      target = {
-        shift_planet_ethics = { ETHIC = xenophobe }
-      }
-    }
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
+    #while = {
+    #  count = 3
+    #  target = {
+    #    shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #  }
+    #}
     add_situation_progress = -5
 	}
 }
@@ -607,18 +607,25 @@ situation_event = {
 
   is_triggered_only = yes
 
+  immediate = {
+    hidden_effect = {
+      change_variable = {
+        which = good_decisions
+        value = 1
+      }
+    }
+  }
+
 	option = {
     name = dom_pre_ftl.7.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
     add_situation_progress = 5
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
 	}
@@ -651,23 +658,20 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.9.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
     add_situation_progress = -5
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -681,20 +685,21 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.10.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.10.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -709,23 +714,20 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.11.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
     add_situation_progress = -5
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -739,20 +741,21 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.12.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+	}
+
+	option = {
+    name = dom_pre_ftl.12.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -767,24 +770,21 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 2
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.13.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
     add_situation_progress = -10
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -800,22 +800,20 @@ situation_event = {
 
   immediate = {
     set_situation_flag = dom_pre_ftl_popular_support
+    hidden_effect = {
+      change_variable = {
+        which = good_decisions
+        value = 1
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.14.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
     add_situation_progress = 10
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -842,7 +840,10 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_unruly
+            OR = {
+              has_trait = trait_unruly
+              has_trait = trait_unbreakable_resolve
+            }
           }
         }
         situation_event = {
@@ -854,10 +855,7 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_authoritarian
-                has_ethic = ethic_fanatic_authoritarian
-              }
+              is_authoritarian = yes
             }
             target.owner_species = {
               OR = {
@@ -888,7 +886,10 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_quarrelsome
+            OR = {
+              has_trait = trait_quarrelsome
+              has_trait = trait_humanoid_existential_iteroparity
+            }
           }
         }
         situation_event = {
@@ -900,15 +901,13 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_pacifist
-                has_ethic = ethic_fanatic_pacifist
-              }
+              is_pacifist = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_docile
                 has_trait = trait_weak
+                has_trait = trait_humanoid_psychological_infertility
               }
             }
           }
@@ -934,7 +933,10 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_solitary
+            OR = {
+              has_trait = trait_solitary
+              has_trait = trait_unbreakable_resolve
+            }
           }
         }
         situation_event = {
@@ -946,15 +948,13 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_egalitarian
-                has_ethic = ethic_fanatic_egalitarian
-              }
+              is_egalitarian = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_communal
                 has_trait = trait_resilient
+                has_trait = trait_familial
               }
             }
           }
@@ -1000,21 +1000,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.17.a
-    target = {
-      shift_planet_ethics = { ETHIC = pacifist }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.17.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_pacifist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1029,24 +1030,21 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
 	}
 
 	option = {
 		name = dom_pre_ftl.18.a
-    target = {
-      shift_planet_ethics = { ETHIC = militarist }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_militarist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
     add_situation_progress = -5
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -1060,21 +1058,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.19.a
-    target = {
-      shift_planet_ethics = { ETHIC = pacifist }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.19.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_pacifist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1088,21 +1087,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.20.a
-    target = {
-      shift_planet_ethics = { ETHIC = militarist }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.20.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_militarist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1116,20 +1116,21 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.21.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.21.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1144,24 +1145,21 @@ situation_event = {
   is_triggered_only = yes
 
   immediate = {
-
-	}
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
+  }
 
 	option = {
 		name = dom_pre_ftl.22.a
-    target = {
-      shift_planet_ethics = { ETHIC = militarist }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_militarist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
     add_situation_progress = -5
-    hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
-      }
-    }
 	}
 }
 
@@ -1187,7 +1185,11 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_quick_learners
+            OR = {
+              has_trait = trait_quick_learners
+              has_trait = trait_genetic_memory
+              has_trait = trait_uncanny_intuition
+            }
           }
         }
         situation_event = {
@@ -1199,15 +1201,13 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_spiritualist
-                has_ethic = ethic_fanatic_spiritualist
-              }
+              is_spiritualist = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_industrious
                 has_trait = trait_agrarian
+                has_trait = trait_rooted
               }
             }
           }
@@ -1245,10 +1245,7 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_egalitarian
-                has_ethic = ethic_fanatic_egalitarian
-              }
+              is_egalitarian = yes
             }
             target.owner_species = {
               OR = {
@@ -1278,8 +1275,13 @@ situation_event = {
     hidden_effect = {
       if = {
         limit = {
-          target.owner_species = {
-            has_trait = trait_traditional
+          OR = {
+            target.owner = {
+              is_spiritualist = yes
+            }
+            target.owner_species = {
+              has_trait = trait_traditional
+            }
           }
         }
         situation_event = {
@@ -1291,14 +1293,12 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_materialist
-                has_ethic = ethic_fanatic_materialist
-              }
+              is_materialist = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_intelligent
+                has_trait = trait_natural_physicists
                 has_trait = trait_deviants
               }
             }
@@ -1329,21 +1329,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.24.a
-    target = {
-      shift_planet_ethics = { ETHIC = spiritualist }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 10
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.24.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_spiritualist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 10
 	}
 }
 
@@ -1357,21 +1358,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.25.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -10
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 2
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.25.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -10
 	}
 }
 
@@ -1385,21 +1387,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.26.a
-    target = {
-      shift_planet_ethics = { ETHIC = materialist }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.26.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_materialist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1407,26 +1410,26 @@ situation_event = {
   id = dom_pre_ftl.27
   title = "dom_pre_ftl.27.name"
 	desc = "dom_pre_ftl.27.desc"
-  picture = GFX_evt_cover_blown
+  picture = GFX_evt_smear_campaign
 	location = target
   show_sound = event_planetary_riot
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.27.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+	option = {
+		name = dom_pre_ftl.27.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1440,21 +1443,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.28.a
-    target = {
-      shift_planet_ethics = { ETHIC = materialist }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.28.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_materialist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1468,21 +1472,22 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.29.a
-    target = {
-      shift_planet_ethics = { ETHIC = spiritualist }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.29.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_spiritualist }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1523,7 +1528,12 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_sedentary
+            OR = {
+              has_trait = trait_nonadaptive
+              has_trait = trait_sedentary
+              has_trait = trait_rooted
+              has_trait = trait_permeable_skin
+            }
           }
         }
         situation_event = {
@@ -1535,15 +1545,17 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_materialist
-                has_ethic = ethic_fanatic_materialist
-              }
+              is_materialist = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_nomadic
-                has_trait = trait_natural_physicists
+                has_trait = trait_fleeting
+                has_trait = trait_fleeting_lithoid
+                has_trait = trait_invasive
+                has_trait = trait_terraphobic
+                has_trait = trait_adaptive
+                has_trait = trait_extremely_adaptive
               }
             }
           }
@@ -1581,10 +1593,7 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_pacifist
-                has_ethic = ethic_fanatic_pacifist
-              }
+              is_pacifist = yes
             }
             target.owner_species = {
               OR = {
@@ -1615,7 +1624,11 @@ situation_event = {
       if = {
         limit = {
           target.owner_species = {
-            has_trait = trait_decadent
+            OR = {
+              has_trait = trait_brittle
+              has_trait = trait_hollow_bones
+              has_trait = trait_permeable_skin
+            }
           }
         }
         situation_event = {
@@ -1627,15 +1640,13 @@ situation_event = {
         limit = {
           OR = {
             target.owner = {
-              OR = {
-                has_ethic = ethic_authoritarian
-                has_ethic = ethic_fanatic_authoritarian
-              }
+              is_authoritarian = yes
             }
             target.owner_species = {
               OR = {
                 has_trait = trait_communal
                 has_trait = trait_docile
+                has_trait = trait_familial
               }
             }
           }
@@ -1665,20 +1676,21 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.32.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.32.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1686,26 +1698,27 @@ situation_event = {
   id = dom_pre_ftl.33
   title = "dom_pre_ftl.33.name"
 	desc = "dom_pre_ftl.33.desc"
-  picture = GFX_evt_clocks
+  picture = GFX_evt_cold_barren
 	location = target
   show_sound = event_bad_omen
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.33.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.33.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1713,26 +1726,27 @@ situation_event = {
   id = dom_pre_ftl.34
   title = "dom_pre_ftl.34.name"
 	desc = "dom_pre_ftl.34.desc"
-  picture = GFX_evt_resource_cache
+  picture = GFX_evt_treasure_pile
 	location = target
   show_sound = event_finding_loot
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.34.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+    name = dom_pre_ftl.34.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 5
 	}
 }
 
@@ -1746,20 +1760,21 @@ situation_event = {
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.35.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.35.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1767,27 +1782,27 @@ situation_event = {
   id = dom_pre_ftl.36
   title = "dom_pre_ftl.36.name"
 	desc = "dom_pre_ftl.36.desc"
-  picture = GFX_evt_resource_cache
+  picture = GFX_evt_but_they_are_cute
 	location = target
   show_sound = event_announcement
 
   is_triggered_only = yes
 
-	option = {
-    name = dom_pre_ftl.36.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
-    add_situation_progress = 10
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_good_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = good_decisions
+        value = 2
       }
     }
+  }
+	option = {
+    name = dom_pre_ftl.36.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
+    add_situation_progress = 10
 	}
 }
 
@@ -1795,26 +1810,27 @@ situation_event = {
   id = dom_pre_ftl.37
   title = "dom_pre_ftl.37.name"
 	desc = "dom_pre_ftl.37.desc"
-  picture = GFX_evt_slaver_empire
+  picture = GFX_evt_translucent_evolution
 	location = target
   show_sound = event_planetary_riot
 
   is_triggered_only = yes
 
-	option = {
-		name = dom_pre_ftl.37.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    add_situation_progress = -5
+  immediate = {
     hidden_effect = {
-      target.owner = {
-        add_opinion_modifier = {
-          modifier = opinion_pre_ftl_bad_choice
-          who = root.target.observation_outpost_owner
-        }
+      change_variable = {
+        which = bad_decisions
+        value = 1
       }
     }
+  }
+
+	option = {
+		name = dom_pre_ftl.37.a
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1828,13 +1844,26 @@ situation_event = {
 
   is_triggered_only = yes
 
+  immediate = {
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+      change_variable = {
+        which = good_decisions
+        value = 1
+      }
+    }
+  }
+
 	option = {
 		name = dom_pre_ftl.38.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
-    #add_situation_progress = -5
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
+    add_situation_progress = -5
 	}
 }
 
@@ -1848,11 +1877,20 @@ situation_event = {
 
   is_triggered_only = yes
 
+  immediate = {
+    hidden_effect = {
+      change_variable = {
+        which = good_decisions
+        value = 1
+      }
+    }
+  }
+
 	option = {
 		name = dom_pre_ftl.39.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophile }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophile }
+    #}
 	}
 }
 
@@ -1866,11 +1904,20 @@ situation_event = {
 
   is_triggered_only = yes
 
+  immediate = {
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
+  }
+
 	option = {
 		name = dom_pre_ftl.40.a
-    target = {
-      shift_planet_ethics = { ETHIC = xenophobe }
-    }
+    #target = {
+    #  shift_planet_ethics = { ETHIC = ethic_xenophobe }
+    #}
 	}
 }
 
@@ -1920,7 +1967,6 @@ situation_event = {
     target.observation_outpost_owner = {
       save_event_target_as = affini_compact
     }
-    destroy_situation = this
 	}
 
 	option = {
@@ -1932,7 +1978,7 @@ situation_event = {
         location = this
       }
     }
-
+    destroy_situation = this
 	}
 }
 
@@ -2110,5 +2156,79 @@ carrier_event = {
 
   option = {
     name = dom_pre_ftl.46.a
+  }
+}
+
+situation_event = {
+	id = dom_pre_ftl.47
+  title = "dom_pre_ftl.47.name"
+  desc = "dom_pre_ftl.47.desc"
+  picture = GFX_evt_striking_a_deal
+  show_sound = event_pre_ftl_civilization
+	hide_window = no
+	is_triggered_only = yes
+	situation = this
+
+	immediate = {
+    hidden_effect = {
+      set_variable = {
+        which = bad_decisions
+        value = 0
+      }
+      set_variable = {
+        which = good_decisions
+        value = 0
+      }
+    }
+	}
+
+  # Base case
+  option = {
+    name = dom_pre_ftl.47.a
+    trigger = {
+      target.owner = {
+        NOR = {
+          is_xenophobe = yes
+          is_xenophile = yes
+        }
+      }
+    }
+    set_situation_approach = approach_pre_ftl_domestication_neutral
+    hidden_effect = {
+
+    }
+  }
+  # Xenophiles
+  option = {
+    name = dom_pre_ftl.47.b
+    trigger = {
+      target.owner = {
+        is_xenophile = yes
+      }
+    }
+    set_situation_approach = approach_pre_ftl_domestication_neutral
+    hidden_effect = {
+      change_variable = {
+        which = good_decisions
+        value = 1
+      }
+    }
+
+  }
+  # Xenophobes
+  option = {
+    name = dom_pre_ftl.47.c
+    trigger = {
+      target.owner = {
+        is_xenophobe = yes
+      }
+    }
+    set_situation_approach = approach_pre_ftl_domestication_neutral
+    hidden_effect = {
+      change_variable = {
+        which = bad_decisions
+        value = 1
+      }
+    }
   }
 }

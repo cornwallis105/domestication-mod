@@ -179,7 +179,7 @@ situation_pre_ftl_domestication = {
 
 	#category = negative
 	on_start = {
-		#situation_event = { id = colony.9865 }
+		situation_event = { id = dom_pre_ftl.47 }
 	}
 	on_progress_complete = { # Peaceful Domestication
 		custom_tooltip = situation_sub_dom_complete_tooltip
@@ -229,6 +229,11 @@ situation_pre_ftl_domestication = {
 				}
 			}
 		}
+		modifier = {
+			mult = 0.5
+			desc = slow_approach
+			has_situation_flag = conservative_locked
+		}
 	}
 	approach = {
 		name = approach_pre_ftl_domestication_aggressive
@@ -239,36 +244,11 @@ situation_pre_ftl_domestication = {
 		}
 
 		allow = {
-			NOR = {
-				has_situation_flag = conservative_locked
-				has_situation_flag = neutral_locked
-			}
-		}
-
-		resources = {
-			category = situations
-			upkeep = {
-				influence = 3
-				minerals = 30
-				energy = 30
-				food = 30
-				unity = 30
-			}
-		}
-	}
-	approach = {
-		name = approach_pre_ftl_domestication_neutral
-		icon = GFX_situation_approach_shrug
-		icon_background = GFX_situation_approach_bg_yellow
-		on_select = {
-			custom_tooltip = approach_outcome_tooltip
-		}
-
-		allow = {
-			NOR = {
-				has_situation_flag = conservative_locked
-				has_situation_flag = aggressive_locked
-			}
+			always = no
+			#NOR = {
+			#	has_situation_flag = conservative_locked
+			#	has_situation_flag = neutral_locked
+			#}
 		}
 
 		resources = {
@@ -283,18 +263,19 @@ situation_pre_ftl_domestication = {
 		}
 	}
 	approach = {
-		name = approach_pre_ftl_domestication_conservative
-		icon = GFX_situation_approach_handshake
-		icon_background = GFX_situation_approach_bg_green
+		name = approach_pre_ftl_domestication_neutral
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
 		on_select = {
 			custom_tooltip = approach_outcome_tooltip
 		}
 
 		allow = {
-			NOR = {
-				has_situation_flag = aggressive_locked
-				has_situation_flag = neutral_locked
-			}
+			always = no
+			#NOR = {
+			#	has_situation_flag = conservative_locked
+			#	has_situation_flag = aggressive_locked
+			#}
 		}
 
 		resources = {
@@ -305,6 +286,55 @@ situation_pre_ftl_domestication = {
 				energy = 10
 				food = 10
 				unity = 10
+			}
+			upkeep = {
+				trigger = { has_situation_flag = preftl_dom_4_housing_upkeep }
+				minerals = 5
+				energy = 5
+			}
+			upkeep = {
+				trigger = { has_situation_flag = preftl_dom_5_distribute_luxuries }
+				consumer_goods = 5
+			}
+			upkeep = {
+				trigger = { has_situation_flag = preftl_dom_5_cultural_figures }
+				unity = 5
+			}
+			upkeep = {
+				trigger = { has_situation_flag = preftl_dom_5_conservative_approach }
+				unity = 5
+			}
+			upkeep = {
+				# all approaches to this event increase influence upkeep
+				trigger = { has_situation_flag = dom_pre_ftl_retribution }
+				influence = 0.5
+			}
+		}
+	}
+	approach = {
+		name = approach_pre_ftl_domestication_conservative
+		icon = GFX_situation_approach_handshake
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+			custom_tooltip = approach_outcome_tooltip
+		}
+
+		allow = {
+			always = no
+			#NOR = {
+			#	has_situation_flag = aggressive_locked
+			#	has_situation_flag = neutral_locked
+			#}
+		}
+
+		resources = {
+			category = situations
+			upkeep = {
+				influence = 2
+				minerals = 20
+				energy = 20
+				food = 20
+				unity = 20
 			}
 		}
 	}

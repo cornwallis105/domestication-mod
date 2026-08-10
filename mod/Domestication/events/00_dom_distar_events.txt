@@ -233,7 +233,7 @@ ship_event = {
 			}
 		}
 	}
-	
+
 	after = {
 		owner = {
 			give_specimen = {
@@ -830,6 +830,166 @@ ship_event = {
 				min = @tier1influencemin
 				max = @tier1influencemax
 			}
+		}
+	}
+}
+
+# Azizians
+country_event = {
+	id = distar.1081
+	title = "distar.1081.name"
+	desc = "distar.1081.desc"
+	picture = GFX_evt_genetic_modification
+	show_sound = event_mystic_reveal
+	location = FROM
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_planet = {
+			limit = {
+				is_colony = yes
+				sapient_pop_amount > 100
+			}
+			weights = {
+				base = 1
+				modifier = {
+					add = 5
+					free_housing > 0
+				}
+				modifier = {
+					add = 10
+					free_housing > 300
+				}
+			}
+			save_event_target_as = target_planet
+		}
+	}
+
+# spawns pops
+	option = {
+		name = distar.1081.a
+		trigger = {
+			is_domesticator_or_protectorate = no
+		}
+		event_target:target_planet = {
+			hidden_effect = {
+				create_species = {
+					name = "NAME_Azizians"
+					class = MOL
+					portrait = mol8
+					traits = {
+						ideal_planet_class = pc_arctic
+						trait = trait_organic
+						trait = trait_presapient_proles
+					}
+					homeworld = this
+					effect = {
+						set_species_flag = azizans_@root
+						set_global_flag = spawned_azizans_@root
+						save_event_target_as = azizians_species
+					}
+				}
+				while = {
+					count = 4
+					#limit = { free_housing > 0 }
+					create_pop_group = {
+						species = event_target:azizians_species
+					}
+				}
+				set_carrier_flag = azizian_pops_planet
+			}
+			custom_tooltip = distar.1081.a.tooltip
+		}
+	}
+# spawns pops (Domesticators)
+		option = {
+			name = distar.1081.dom
+			icon = {
+				icon = GFX_domesticators_icon
+				text = dialog_domesticator
+			}
+			trigger = {
+				is_domesticator_or_protectorate = yes
+			}
+			event_target:target_planet = {
+				hidden_effect = {
+					create_species = {
+						name = "NAME_Azizians"
+						class = MOL
+						portrait = mol8
+						traits = {
+							ideal_planet_class = pc_arctic
+							trait = trait_organic
+							trait = trait_presapient_proles
+						}
+						homeworld = this
+						effect = {
+							set_species_flag = azizans_@root
+							set_global_flag = spawned_azizans_@root
+							save_event_target_as = azizians_species
+						}
+					}
+					while = {
+						count = 4
+						#limit = { free_housing > 0 }
+						create_pop_group = {
+							species = event_target:azizians_species
+						}
+					}
+					set_carrier_flag = azizian_pops_planet
+				}
+				custom_tooltip = distar.1081.a.tooltip
+			}
+		}
+# Gives pets
+	option = {
+		trigger = {
+			is_domesticator_or_protectorate = no
+		}
+		name = distar.1081.b
+		event_target:target_planet = {
+			add_deposit = d_alien_pets_deposit
+			add_deposit = d_alien_pets_deposit
+			hidden_effect = { set_carrier_flag = azizian_pet_planet }
+		}
+	}
+# Adds Azizian army
+	option = {
+		name = distar.1081.c
+		custom_tooltip = distar.1080.c.tooltip
+		event_target:target_planet = {
+			set_carrier_flag = titanic_azizian_can_build
+		}
+		set_country_flag = titanic_azizian_soldiers
+	}
+# Get rid of them
+	option = {
+		name = distar.1081.d
+		trigger = {
+			NOT = { has_origin = origin_evolutionary_predators }
+			is_xenophile = no
+		}
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = @tier1researchreward
+			min = @tier1researchmin
+			max = @tier1researchmax
+		}
+	}
+# Get rid of them
+	option = {
+		name = distar.1081.d.evopred
+		trigger = {
+			has_origin = origin_evolutionary_predators
+			is_xenophile = no
+		}
+		give_evolutionary_predator_situation_progress_and_dna = { AMOUNT = medium TYPE = molluscoid }
+		add_monthly_resource_mult = {
+			resource = society_research
+			value = @tier1researchreward
+			min = @tier1researchmin
+			max = @tier1researchmax
 		}
 	}
 }

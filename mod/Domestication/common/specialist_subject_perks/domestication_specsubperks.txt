@@ -17,7 +17,11 @@ domprot_1_modifier = {
 	activate_effect = {
 		target = {
 			store_country_backup_data = {
+				flag = no
 				room = yes
+				name = no
+				ethics = no
+				government = no
 			}
 			room_name_override = ""
 
@@ -221,6 +225,9 @@ domprot_3_modifier = {
 		planet_districts_upkeep_mult = -0.40
 		job_floret_per_pop = 0.125
 		#description = domprot_3_modifier_desc
+	}
+	overlord_modifier = {
+		divided_patrongage_max_subjects = 1
 	}
 
 	activate_effect = {

@@ -2,7 +2,7 @@
 #
 # Domestication Events
 #
-# Written by Colleen Arkadija
+# Written by Arkadija
 #
 ############################
 
@@ -417,12 +417,12 @@ carrier_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		# if less than 2 affini pops on planet
+		# if less than 150 affini pops on planet
 		count_owned_pop_amount = {
 			limit = {
 				is_same_species = from.owner_species
 			}
-			count < 200
+			count < 150
 		}
 	}
 
@@ -471,7 +471,7 @@ carrier_event = {
 					resettle_pop_group = {
 						POP_GROUP = this
 						PLANET = root
-						AMOUNT = 200
+						AMOUNT = 50
 					}
 				}
 
@@ -485,7 +485,7 @@ carrier_event = {
 						resettle_pop_group = {
 							POP_GROUP = this
 							PLANET = event_target:overlord_planet
-							AMOUNT = 200
+							AMOUNT = 75
 						}
 					}
 				}
@@ -2381,6 +2381,9 @@ country_event = {
 				is_domesticator_or_protectorate = no
 			}
 			end_all_treaties_with = root
+			root = {
+				end_all_treaties_with = prev
+			}
 		}
 	}
 }

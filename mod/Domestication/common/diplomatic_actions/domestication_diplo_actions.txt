@@ -610,58 +610,60 @@ action_open_technological_enlightenment = {
 				if = {
 					limit = {
 						OR = {
-							is_domesticator_or_full_protectorate = no
+							root = { is_domesticator_or_full_protectorate = no }
 							AND = {
-								from = { has_authority = auth_hive_mind }
-								NOT = { has_technology = tech_hivemind_domestication }
+								has_authority = auth_hive_mind
+								root = { NOT = { has_technology = tech_hivemind_domestication } }
 							}
 						}
 					}
-					from = {
-						set_country_flag = open_technological_enlightenment_pact
-						# set a flag necessary for the Enlightened Times achievement
-						if = {
-							limit = {
-								pre_ftl_ancient_era = yes
-							}
-							set_country_flag = started_enlightening_from_ancient_era
+					log_error = "DOM_LOG: Enlighten 1"
+					set_country_flag = open_technological_enlightenment_pact
+					# set a flag necessary for the Enlightened Times achievement
+					if = {
+						limit = {
+							pre_ftl_ancient_era = yes
 						}
-						capital_scope.observation_outpost = {
-							set_event_locked = yes
-						}
+						set_country_flag = started_enlightening_from_ancient_era
+					}
+					capital_scope.observation_outpost = {
+						set_event_locked = yes
 					}
 				}
 				else_if = {
 					limit = {
-						from = { has_authority = auth_hive_mind }
-						has_technology = tech_hivemind_domestication
+						has_authority = auth_hive_mind
+						root = { has_technology = tech_hivemind_domestication }
 					}
 					# change this to the pre-FTL Hivemind Domestication
-					from = {
-						set_country_flag = open_technological_enlightenment_pact
-						# set a flag necessary for the Enlightened Times achievement
-						if = {
-							limit = {
-								pre_ftl_ancient_era = yes
-							}
-							set_country_flag = started_enlightening_from_ancient_era
+					log_error = "DOM_LOG: Enlighten 2"
+					set_country_flag = open_technological_enlightenment_pact
+					# set a flag necessary for the Enlightened Times achievement
+					if = {
+						limit = {
+							pre_ftl_ancient_era = yes
 						}
-						capital_scope.observation_outpost = {
-							set_event_locked = yes
-						}
+						set_country_flag = started_enlightening_from_ancient_era
+					}
+					capital_scope.observation_outpost = {
+						set_event_locked = yes
 					}
 				}
 				else = {
-					from = {
-						capital_scope.observation_outpost = {
-							set_event_locked = yes
-						}
+					log_error = "DOM_LOG: Enlighten 3"
+					capital_scope.observation_outpost = {
+						set_event_locked = yes
 					}
-					start_situation = {
-						type = situation_pre_ftl_domestication
-						target = from.capital_scope
-						effect = {
-							set_situation_approach = approach_pre_ftl_domestication_neutral
+					from.capital_scope = {
+						save_event_target_as = pre_ftl_capital
+					}
+					root = {
+						start_situation = {
+							type = situation_pre_ftl_domestication
+							target = event_target:pre_ftl_capital
+							effect = {
+								set_situation_approach = approach_pre_ftl_domestication_neutral
+							}
 						}
 					}
 				}

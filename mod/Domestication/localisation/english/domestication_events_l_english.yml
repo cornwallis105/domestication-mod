@@ -355,7 +355,7 @@
 
  dom_pre_ftl.questionable:0 "The outcome will depend on how the [target.owner.GetSpeciesAdj] people view our actions."
  dom_pre_ftl.5.name:0 "Feralist Ideology"
- dom_pre_ftl.5.desc:0 "Our xeno-domestication sepcialists on [target.GetName] have noted a growing feralist sentiment amongst the [target.owner.GetSpeciesAdj] population. Despite our best efforts, the sophonts there just don't seem to trust us."
+ dom_pre_ftl.5.desc:0 "Our xeno-domestication specialists on [target.GetName] have noted a growing feralist sentiment amongst the [target.owner.GetSpeciesAdj] population. Despite our best efforts, the sophonts there just don't seem to trust us."
  dom_pre_ftl.5.a:0 "Placate the population with luxuries"
  dom_pre_ftl.5.b:0 "Convince [target.owner.GetSpeciesAdj] cultural figures to help"
  dom_pre_ftl.5.c:0 "Adopt a more cautious approach"
@@ -491,9 +491,9 @@
  dom_pre_ftl.36.desc:0 "It's a simple fact that every sophont is adorable, even if they don't realize it. The way that [target.owner.GetSpeciesNamePlural] natually curl up into little balls when they're together, though, is a little bit rarer. Even better, they seem to naturally cuddle up against any [target.observation_outpost_owner.GetSpeciesName] they come in contact with. They really do make perfect pets, and even they are beginning to realize it."
  dom_pre_ftl.36.a:0 "Can I take this one home with me?"
 
- dom_pre_ftl.37.name:0 "No One's Property"
- dom_pre_ftl.37.desc:0 "Perhaps describing our florets as \"property\" around the [target.owner.GetSpeciesNamePlural] wasn't the best idea. While they have no aversion to owning other sophonts themselves, being owned by another is seen as deeply degrading and un-[target.owner.GetSpeciesName]like.\n\nThe realization that ownership of florets is reserved for [target.observation_outpost_owner.GetSpeciesNamePlural] has derailed our negotiation with the [target.owner.GetSpeciesNamePlural]."
- dom_pre_ftl.37.a:0 "Hey! There's nothing wrong with being a floret!"
+ dom_pre_ftl.37.name:0 "Bad Touch!"
+ dom_pre_ftl.37.desc:0 "To fragile creatures like the [target.owner.GetSpeciesNamePlural], the idea of being hugged and snuggled is deeply terrifying!\n\nWhile we've adjusted our broadcasts to downplay the physical aspects of floret-hood, the damage has been done, and a sizeable portion of [target.owner.GetSpeciesAdj] society now thinks we want to squeeze them to death."
+ dom_pre_ftl.37.a:0 "We'll be gentle!"
 
  dom_pre_ftl.38.name:0 "Polarized Society"
  dom_pre_ftl.38.desc:0 "Our promises about the future of the [target.owner.GetSpeciesAdj] civilization have caused a split in their society. While we have convinced many [target.owner.GetSpeciesNamePlural] to support Domestication, a nearly equal number now oppose it more vehemently."
@@ -512,7 +512,7 @@
  dom_pre_ftl.41.a:0 "Just a precaution, hopefully..."
 
  dom_pre_ftl.42.name:0 "Feralist Rebellion on [pre_ftl_planet.GetName]"
- dom_pre_ftl.42.desc:0 "We're very disappointed in the [pre_ftl_planet.owner.GetSpeciesNamePlural]. First, they don't show up to the negotiation session and make us worry. Then, a whole angry crowd shows up with weapons and demands that we leave the planet!\n\nReports are filtering in from other settlements describing attacks on domestication centers and other [pre_ftl_planet.observation_outpost_owner.GetAdj] institutions. We've manages to evacuate our personnel and florets to safe areas, but restoring order is beyond the capabiltiies of our forces on [pre_ftl_planet.GetName]."
+ dom_pre_ftl.42.desc:0 "We're very disappointed in the [pre_ftl_planet.owner.GetSpeciesNamePlural]. First, they don't show up to the negotiation session and make us worry. Then, a whole angry crowd shows up with weapons and demands that we leave the planet!\n\nReports are filtering in from outlying settlements describing attacks on domestication centers and other [pre_ftl_planet.observation_outpost_owner.GetAdj] institutions. We've managed to evacuate our personnel and florets to safe areas, but restoring order is beyond the capabiltiies of our forces on [pre_ftl_planet.GetName]."
  dom_pre_ftl.42.a:0 "It looks like we'll be doing this the hard way"
 
  dom_pre_ftl.43.name:0 "Too Many Volunteers"
@@ -535,6 +535,12 @@
  dom_pre_ftl.46.name:0 "A New Generation of [revived_species.GetNamePlural]"
  dom_pre_ftl.46.desc:0 "At long last, we have successfully synthesized the [revived_species.GetAdj] genome and cloned enough individuals to carry on the species. These new post-plague [revived_species.GetNamePlural] will live vastly different lives than their ancestors. They will be raised from birth by [root.owner.GetSpeciesAdj] caretakers. The [revived_species.GetAdj] culture will, by necessity, be shaped largely by archaelogical finds and by the records of our Observation Station.\n\nThe [revived_species.GetNamePlural] live, but the plague memorials of [root.GetName] will forever remind them, and us, of what was lost."
  dom_pre_ftl.46.a:0 "May their progeny outnumber the stars"
+
+ dom_pre_ftl.47.name:0 "Negotiating the [target.owner.GetAdj] Domestication Treaty"
+ dom_pre_ftl.47.desc:0 "The provisional government representing the [target.owner.GetAdj] xeno-sophonts has agreed to negotiate the terms of the §Y[target.owner.GetAdj] Domestication Treaty§!. It's now up to our diplomats to convince them that their future lies with the §Y[target.observation_outpost_owner.GetName]§!."
+ dom_pre_ftl.47.a:0 "Let the bureaucracy begin!"
+ dom_pre_ftl.47.b:0 "They're such seeds!"
+ dom_pre_ftl.47.c:0 "These feral cuties require caution!"
 
  dom_paragon.1.name:0 "A Blorg in Need..."
  dom_paragon.1.desc:1 "§Y[Root.GetName]'s§! ex-partner, a Blorg named §Y$NONA_BLORG_EX_HUSBAND_NAME$§!, has fallen on hard times and is looking for a fresh start. [Root.GetFirstName] claims that $NONA_BLORG_EX_HUSBAND_NAME$ really just needs someone to take care of him, and requests that we find an owner to take him as their floret."
@@ -580,7 +586,6 @@
  dom_paragon.40100.e.response:0 "I have heard that your fleets scour the cosmos, plundering helpless vessels for the greatest treasures in the universe. Is that wrong?"
  dom_paragon.40100.hire_custom_tooltip:0 "§Y$NAME_xenophile1$§! will be domesticated by one of our commanders."
 
-
  dom_paragon.40101.name:0 "O Captain, My Captain"
  dom_paragon.40101.desc:0 "§LReady the fleet! We're going raiding!§!\n\nThe [root.GetSpeciesAdj] crew on deck cast uncertain looks at the speaker, then look questioningly at the [new_owner.species.GetName] standing over [ethic_leader.GetHimHer]. At a reassuring nod from the [new_owner.species.GetName], the crew begin carrying out the command.\n\nThe [new_owner.species.GetName] rubs a [new_owner.owner.GetSpeciesHandName] against the speaker's cheek.\n\n§LYes, little one, let's show those cuties what you're made of.§!\n\nThe crew aren't really sure what to make of the situation. Is §Y[new_floret.GetName]§! really aware of what's going on, or does [new_floret.GetHisHer] owner, §Y[new_owner.GetName]§! have [new_floret.GetHimHer] on so many Class-Hs that [new_floret.GetHeShe] truly thinks [new_floret.GetHeShe]'[new_floret.GetSRe] in charge? It doesn't really matter, of course. Either way, the fleet will be carrying out its intended mission - hunting down feralist ships and rescuing the poor little cuties trapped on them. That will mean more friends for §Y[new_floret.GetName]§! to play with, and isn't that the greatest treasure of all?"
  dom_paragon.40101.a:0 "Adorable!"
@@ -617,3 +622,9 @@
  dom_marauder.13.name:0 "A Very Feral Marauder"
  dom_marauder.13.desc:0 "Glowing [new_floret.Species.GetEyeNamePlural] scan the darkness, waiting for prey to draw near. In a flash, the predator pounces, [new_floret.Species.GetToothNamePlural] sinking into its prey's [new_owner.Species.GetNeckName]. A [new_owner.Species.GetHandName] appears from out of nowhere, a single needle piercing the predator's [new_floret.Species.GetSkinType].\n\n§Y[new_owner.GetName]§! sighs as [new_owner.GetHisHer] floret drifts off to sleep. [new_owner.GetHisHerCap] friends told [new_owner.GetHimHer] that [new_floret.Species.GetNamePlural] can be a [new_owner.Species.GetHandName]full, even if they're particularly adorable when they're sleeping. You can take a [new_floret.Species.GetName] like §Y[new_floret.GetName]§! out of [new_floret.GetHisHer] marauder enclave, but you can't take the marauder out of the [new_floret.Species.GetName]."
  dom_marauder.13.a:0 "So fearsome!"
+
+ distar.1081.dom:0 "They will make excellent florets!"
+ 
+ dom_extreme_frontiers.352.d:0 "Would you like to come with us?"
+ dom_extreme_frontiers.352.d.response:0 "Leave this makeshift lab behind and join your expedition? I'd love to!"
+ dom_extreme_frontiers.352.e.custom_tooltip:0 "§Y$survivalist_scru$§! will be domesticated by one of our scientists."

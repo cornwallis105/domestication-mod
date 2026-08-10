@@ -544,11 +544,17 @@ copy_leader_traits = {
 		if = { limit = { has_trait = leader_trait_militarist_1_floret }
 			event_target:new_bloom = { add_trait = { trait = leader_trait_militarist_1_floret show_message = no } }
 		}
+		if = { limit = { has_trait = leader_trait_xenophile_1_floret }
+			event_target:new_bloom = { add_trait = { trait = leader_trait_xenophile_1_floret show_message = no } }
+		}
 		if = { limit = { has_trait = leader_trait_oracle_floret }
 			event_target:new_bloom = { add_trait = { trait = leader_trait_oracle_floret show_message = no } }
 		}
-		if = { limit = { has_trait = leader_trait_oracle_floret }
+		if = { limit = { has_trait = leader_trait_caretaker_floret }
 			event_target:new_bloom = { add_trait = { trait = leader_trait_caretaker_floret show_message = no } }
+		}
+		if = { limit = { has_trait = leader_trait_scru_floret }
+			event_target:new_bloom = { add_trait = { trait = leader_trait_scru_floret show_message = no } }
 		}
 
 	}
@@ -642,11 +648,14 @@ increment_xenodrugs = {
 
 shift_planet_ethics = {
 	weighted_random_owned_pop_group = {
-		limit = { NOT = { pop_group_has_ethic = ethic_$ETHIC$ } }
+		limit = {
+			has_any_ethic = yes
+			NOT = { has_ethic = $ETHIC$ }
+		}
 		pop_group_transfer_ethic = {
 			POP_GROUP = this
-			ETHOS = ethic_$ETHIC$
-			PERCENTAGE = 0.3 # 100%
+			ETHOS = $ETHIC$
+			PERCENTAGE = 0.3
 		}
 	}
 	if = {
@@ -659,11 +668,14 @@ shift_planet_ethics = {
 			}
 		}
 		weighted_random_owned_pop_group = {
-			limit = { NOT = { pop_group_has_ethic = ethic_$ETHIC$ } }
+			limit = {
+				has_any_ethic = yes
+				NOT = { has_ethic = $ETHIC$ }
+			}
 			pop_group_transfer_ethic = {
 				POP_GROUP = this
-				ETHOS = ethic_$ETHIC$
-				PERCENTAGE = 0.3 # 100%
+				ETHOS = $ETHIC$
+				PERCENTAGE = 0.3
 			}
 		}
 	}
@@ -672,11 +684,14 @@ shift_planet_ethics = {
 			owner = { pre_ftl_modern_era = yes }
 		}
 		weighted_random_owned_pop_group = {
-			limit = { NOT = { pop_group_has_ethic = ethic_$ETHIC$ } }
+			limit = {
+				has_any_ethic = yes
+				NOT = { has_ethic = $ETHIC$ }
+			}
 			pop_group_transfer_ethic = {
 				POP_GROUP = this
-				ETHOS = ethic_$ETHIC$
-				PERCENTAGE = 0.3 # 100%
+				ETHOS = $ETHIC$
+				PERCENTAGE = 0.3
 			}
 		}
 	}

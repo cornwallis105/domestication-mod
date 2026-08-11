@@ -8,19 +8,19 @@ Replace the path= line in Domestication.mod with the path to the mod
 Enable mod "Domestication" in your Stellaris launcher  
 Enjoy!  
 
-The primary feature of this mod is a new Civic called "Domesticators"  
-- This civic requires Xenophile ethics and is mutually exclusive with the Warrior Culture, Shared Burdens and Slaver Guild civics  
-- The civic unlocks the "floret" job, creating 1 floret job slot for every 8 planet pops.  
+The primary feature of this mod is a new Origin called "Domesticators"  
+- The origin unlocks the "floret" job, creating 1 floret job slot for every 8 planet pops.  
 The floret job requires the Residency species rights, so you may need to change your default species rights.  
 - After researching the Haustoric Implant technology (which replaces Subdermal Implants), pops with the floret job will automatically receive the Haustoric Implant species trait.  This trait locks them into Residency, Chemical Bliss, Exempt, Population Controls Enabled, and colonization Forbidden species rights. The trait is added to florets at the end of each month.  
-- Pops with the Haustoric Implant trait no longer receive the resource production malus from Chemical Bliss. The trait also gives a +20% Amenities bonus, a +5% Unity bonus and a -5% Empire Sprawl bonus.
-- Additional floret job slots are provided by higher-level planet capital buildings, and by housing districts if the player has selected the Prosperity - Interstellar Franchising tradition.  
-- The bonus florets from Interstellar Franchising replace the normal bonus clerk jobs from this tradition.  
-- The Commercial Zones build now provides 1 clerk and 2 floret jobs for Domesticators (normally 3 clerks). The Commercial Megaplex building now provides 2 clerk, 3 floret, 1 entertainer, and 1 merchant job for Domesticators (normally 6 clerks, 1 merchant).  
-- Domesticators get a +5% production bonus to consumer goods to balance out the increased consumer goods upkeep from the Chemical Bliss living standard. You'll still likely need to invest in your industries to keep your florets supplied with pretty clothes and xenodrugs.  
+
+To complement the Domesticator's Origin, there's a new Civic called "Cosmic Harmony"
+- This civic requires your ethics to be not Xenophobe and is mutually exclusive with the Technocracy, Pleasure Seekers, and Shared Burden civics. Additionally, need to not be a mega-corp.
+- Politician jobs are replaced by "Lead Bureaucrats", who produce Unity and additional Stability.
+- The Councilor position "Veterinarian General" boosts the pop growth bonus provided by Healthcare workers,
+boosts output of Domesticator jobs (typically spawned by events), and also increases habitability.
 
 Countries subjugated by a Domesticator have some unique effects  
-- These subjects will automatically have their goverment and ethics switched to match their overlord, as well as gain the Domesticators civic.  
+- These subjects will automatically have their government and ethics switched to match their overlord, as well as gain the Domesticators civic.  
 - They will have their primary species and graphic style changed to match their overlord.
 - They will also have their flag and empire name re-generated.  
 - The will automatically receive a few new leaders of their new primary species, but all leaders not of that species will be fired.  
@@ -32,6 +32,7 @@ Other features:
 - Icons for Haustoric Implant and Haustoric Module by Miss_Praxis.  Ser work is seriously amazing.
 - Icons for Biorhythm Amplification by theyentanator, also of the amazing art skills.
 - 2 Affini Compact flag symbols. - Art credit to GlitchyRobo  
+- Terran Accord flag symbol - Art credit to Teagan
 - Beeple species portrait. - Bee portrait credit to Hirvia, Alexthe666 & ⑧ ҠƗ₱ɗєҠƗ₱.ᵉˣᵉ [⇄]  
 
 In addition, I have included my takes on the Affini Compact and Terran Accord civilizations.  Neither of these in-game representations should be considered canon.  
@@ -42,13 +43,11 @@ In addition, I have included my takes on the Affini Compact and Terran Accord ci
 I welcome any and all feedback and criticism from users as I strive to balance canon with game balance and the inherent limitations of Stellaris.  
 
 To-do list:  
-- Reworking Domesticated Protectorates for Overlord DLC
 - Add happiness malus to planets with low/no florets?  
 - Domesticating leviathans.  
 - Add more floret (leader trait) types.  
-- Events!  
-- Domestication events for various xenos found during exploration.  
-- Domestication functionality for robots, machine intelligences, and hive minds.  
+- Events!  (I mean more of them, there are a good number already)
+- Nothocultural Domestication (ala Freedom's Ember)
 - Universe Ascension Project.  
 
 Done list:  
@@ -57,3 +56,6 @@ Done list:
 - Affini Compact emblem.  
 - Domestication Wars.
 - Leader traits to represent florets.  
+- Reworking Domesticated Protectorates for Overlord DLC
+- Domestication functionality for robots, machine intelligences, and hive minds.
+- Domestication events for various xenos found during exploration.   

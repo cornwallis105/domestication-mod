@@ -462,6 +462,7 @@
  approach_pre_ftl_domestication_neutral:0 "Neutral"
  approach_pre_ftl_domestication_conservative:0 "Cautious"
  situation_pre_ftl_domestication_complete_tooltip:0 "The [target.owner.GetName] will become a $preset_domprot$"
+ situation_pre_ftl_domestication_fail_tooltip:0 "It's hard to predict what feral [target.owner.GetSpeciesNamePlural] will do."
  advanced_civ:0 "Semi-Advanced Civilization"
  primitive_civ:0 "Especially Primitive Civilization"
 
